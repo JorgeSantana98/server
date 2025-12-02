@@ -1,0 +1,44 @@
+Guion corto (1:30 - 2:00)
+
+0:00-0:10 — Introducción
+Hola, soy [TU NOMBRE]. Presento el backend para una plataforma de atención estudiantil.
+
+0:10-0:30 — Problema
+Muchas instituciones tienen comunicación fragmentada y falta trazabilidad en solicitudes y accesos.
+
+0:30-1:10 — Solución
+Esta API centraliza usuarios, autenticación, chat en tiempo real y registro de accesos. Está implementada con NestJS, TypeORM y MySQL. Provee endpoints REST para operaciones CRUD y un gateway WebSocket para mensajería instantánea.
+
+Fragmentos de código para mostrar (con explicación breve):
+
+1) Endpoint creación de usuario (`src/users/users.controller.ts`):
+```ts
+@Post()
+create(@Body() createUserDto: CreateUserDto) {
+  return this.usersService.create(createUserDto);
+}
+```
+- Callout: "Endpoint simple para crear usuarios. Validar inputs en DTOs."
+
+2) Login controller (`src/login/login.controller.ts`):
+```ts
+@Post()
+create(@Body() createLoginDto: CreateLoginDto) {
+  return this.loginService.create(createLoginDto);
+}
+```
+- Callout: "Genera sesión/registro de conexión; el servicio devuelve token en la implementación de login."
+
+3) Chat gateway (conexión):
+```ts
+@WebSocketGateway()
+export class ChatGateway {
+  @WebSocketServer() server: Server;
+
+  async handleConnection(client: Socket) {
+    // Asociar client.id con login para enviar mensajes directos
+  }
+}
+```
+
+Cierre y llamada a la acción: "Si quieres, te muestro un demo paso a paso."

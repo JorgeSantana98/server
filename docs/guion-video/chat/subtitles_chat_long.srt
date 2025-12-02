@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:20,000
+Hola, soy [TU NOMBRE]. En este segmento explico el módulo de chat: su papel, componentes y cómo aporta valor a la plataforma de atención estudiantil.
+
+2
+00:00:20,000 --> 00:00:50,000
+Visión general: el módulo incluye el gateway WebSocket, el servicio de chat, el controller y las entidades `Message` y `Chat`. Se integra con login y OneSignal.
+
+3
+00:00:50,000 --> 00:02:00,000
+Ahora veremos `chat.gateway.ts`: maneja conexiones, asocia sockets a logins y procesa eventos como `sendMessage`.
+
+4
+00:02:00,000 --> 00:02:40,000
+En `handleConnection` se extrae el id de usuario desde el handshake y se guarda el `client.id` en el registro de login para enrutar mensajes.
+
+5
+00:02:40,000 --> 00:03:30,000
+Cuando llega `sendMessage`, el gateway persiste el mensaje, obtiene el socket del receptor y emite `receiveMessage`. Además dispara una notificación push si procede.
+
+6
+00:03:30,000 --> 00:04:30,000
+Importante: no confiar en parámetros de consulta para autenticar; usar JWT en el handshake y validar el token.
+
+7
+00:04:30,000 --> 00:05:30,000
+`chat.service.ts`: `saveMessage` guarda el mensaje con timestamp en UTC; `getMessagesByUsers` devuelve la conversación entre dos usuarios ordenada cronológicamente.
+
+8
+00:05:30,000 --> 00:06:30,000
+`getLatestMessageByUser` usa QueryBuilder para traer últimos mensajes por conversación y `filterLatestMessages` agrupa por par de usuarios.
+
+9
+00:06:30,000 --> 00:07:20,000
+Entidad `Message`: campos esenciales e relaciones ManyToOne a `User` con `eager: true` para cargar datos del emisor y receptor.
+
+10
+00:07:20,000 --> 00:08:00,000
+Endpoints REST: `POST /chat/message`, `POST /chat/save`, `POST /chat/getByUsers`, `POST /chat/getChats`. Son útiles para integraciones administrativas.
+
+11
+00:08:00,000 --> 00:08:50,000
+Demo sugerida: levantar servidor, crear usuarios, enviar mensaje via REST, conectar clientes WebSocket y observar entrega y logs. Mostrar la persistencia en la DB.
+
+12
+00:08:50,000 --> 00:09:30,000
+Consideraciones operativas: usar Redis adapter para escala, sanitizar mensajes, aplicar rate limiting y validar handshake con JWT.
+
+13
+00:09:30,000 --> 00:09:59,000
+Métricas interesantes: mensajes por hora, usuarios concurrentes, tiempo medio de entrega y porcentaje de entrega en tiempo real.
+
+14
+00:09:59,000 --> 00:10:15,000
+Cierre: esto cubre el módulo de chat. Si quieres, continúo con los módulos `users`, `auth` o `door`. ¿Cuál prefieres?
