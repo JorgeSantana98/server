@@ -14,9 +14,9 @@ import { DoorModule } from './door/door.module';
     LoginModule,
     TypeOrmModule.forRoot({
       type: 'mysql',
-      host: 'localhost',
+      host: '159.203.71.197',
       port: 3306,
-      username: 'root',
+      username: 'MyUserAdmin',
       password: 'root123',
       database: 'atencion_estudiantil_bd',
       autoLoadEntities: true,
